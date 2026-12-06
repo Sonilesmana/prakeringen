@@ -57,10 +57,13 @@ export async function createSnapTransaction(payload: {
     item_details: payload.item_details,
     customer_details: payload.customer_details,
     callbacks: {
-      finish: `${process.env.NEXT_PUBLIC_APP_URL}/dashboard/reports?payment=success`,
+      finish: `${
+        process.env.NEXT_PUBLIC_APP_URL ?? "https://prakeringen.vercel.app"
+      }/dashboard/reports?payment=success`,
       ...(payload.callbacks || {}),
     },
-    enabled_payments: ["qris", "bank_transfer", "echannel", "credit_card"],
+    // Tanpa `enabled_payments`: Snap menampilkan semua metode yang aktif
+    // di akun Midtrans Anda (QRIS, VA, e-wallet, kartu) secara otomatis.
   };
 
   const res = await fetch(`${MIDTRANS_BASE_URL}/v2/snap`, {

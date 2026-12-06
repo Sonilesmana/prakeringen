@@ -64,18 +64,22 @@ export async function POST(req: Request) {
 
     const newStatus = isPaid ? "PAID" : transaction_status === "deny" || transaction_status === "expire" || transaction_status === "cancel" ? "FAILED" : "PENDING";
 
-    // Update transaksi
-    await service
+    // Klaim atomik: hanya satu pemroses yang boleh mengubah status & menambah kredit.
+    // Ini mencegah kredit ganda bila Midtrans mengirim webhook berkali-kali.
+    const { data: claimed } = await service
       .from("transactions")
       .update({
         status: newStatus,
         payment_type: payment_type || null,
       })
-      .eq("id", tx.id);
+      .eq("id", tx.id)
+      .neq("status", "PAID")
+      .select("id");
 
-    // Jika berhasil bayar, tambah kredit atomic
-    if (isPaid && tx.user_id) {
-      // Ambil kredit saat lalu tambah (atomic via service role)
+    const didClaim = Array.isArray(claimed) && claimed.length > 0;
+
+    // Jika berhasil bayar, tambah kredit (sekali saja)
+    if (didClaim && isPaid && tx.user_id) {
       const { data: profile } = await service
         .from("profiles")
         .select("credits")

@@ -19,7 +19,7 @@ export const SITE_CONFIG = {
    * Nomor WhatsApp admin — format internasional TANPA tanda "+".
    * Contoh: 6281234567890 (62 = kode Indonesia, lalu nomor tanpa 0 di depan).
    */
-  whatsappNumber: "6281234567890",
+  whatsappNumber: "6283822770152",
 
   /** Pesan otomatis yang terisi saat pengunjung membuka WhatsApp. */
   whatsappMessage: "Halo Admin PrakerinGen, saya butuh bantuan.",

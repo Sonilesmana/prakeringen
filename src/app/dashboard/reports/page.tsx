@@ -73,9 +73,11 @@ export default async function ReportsPage() {
                         </Button>
                       </Link>
                     ) : (
-                      <Button size="sm" className="flex items-center gap-1.5 text-xs px-3 py-2 text-muted border border-line hover:bg-navy/5">
-                        <Lock className="w-3 h-3" /> Bayar
-                      </Button>
+                      <Link href={`/dashboard/reports/${r.id}`}>
+                        <Button size="sm" className="flex items-center gap-1.5 text-xs px-3 py-2 text-muted border border-line hover:bg-navy/5">
+                          <Lock className="w-3 h-3" /> Bayar
+                        </Button>
+                      </Link>
                     )}
                   </div>
                 </div>

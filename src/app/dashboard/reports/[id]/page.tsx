@@ -2,6 +2,7 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createServiceSupabaseClient } from "@/lib/supabase/service";
 import { redirect } from "next/navigation";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 import { Button } from "@/components/ui/button";
@@ -9,7 +10,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { formatRupiah } from "@/lib/utils";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { Download, FileText, Lock, Edit, Copy } from "lucide-react";
+import { Lock } from "lucide-react";
+import { ReportActions } from "@/components/report/ReportActions";
 
 export default async function ReportDetailPage({
   params,
@@ -32,9 +34,9 @@ export default async function ReportDetailPage({
 
   if (error || !report) return notFound();
 
-  const student: any = report.student_data;
-  const content: any = report.generated_content;
-  const images: any[] = report.images || [];
+  const student: any = report.student_data ?? {};
+  const content: any = report.generated_content ?? {};
+  const images: any[] = Array.isArray(report.images) ? report.images : [];
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
@@ -51,10 +53,7 @@ export default async function ReportDetailPage({
               </p>
             </div>
             <div className="flex items-center gap-3">
-              <Button onClick={() => navigator.clipboard.writeText(window.location.href)}>
-                <Copy className="w-4 h-4" /> Salin Tautan
-              </Button>
-              <DownloadReportButton id={report.id} />
+              <ReportActions id={report.id} />
             </div>
           </div>
 
@@ -169,14 +168,12 @@ function PaywallBlock({ title }: { title: string }) {
         {formatRupiah(SITE_CONFIG.reportPrice)} untuk membuka laporan lengkap,
         gambar, dan export .DOCX.
       </p>
+      <Link href="/dashboard/create">
+        <Button className="bg-navy text-white px-6 py-2.5 text-sm font-semibold hover:bg-navy/90 transition">
+          Buat &amp; Bayar Laporan Baru
+        </Button>
+      </Link>
     </Card>
   );
 }
 
-function DownloadReportButton({ id }: { id: string }) {
-  return (
-    <Button className="bg-navy text-white px-6 py-2.5 text-sm font-semibold flex items-center gap-2 hover:bg-navy/90 transition">
-      <Download className="w-4 h-4" /> Unduh .DOCX
-    </Button>
-  );
-}

@@ -23,8 +23,10 @@ import {
   Sparkles,
 } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { formatRupiah } from "@/lib/utils";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { PayButton } from "@/components/payment/PayButton";
 
 const supabase = createClient();
 
@@ -75,6 +77,7 @@ export default function CreatePage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [preview, setPreview] = useState<any>(null);
+  const [studentData, setStudentData] = useState<any>(null);
   const [showPreview, setShowPreview] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -223,6 +226,7 @@ export default function CreatePage() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Gagal membuat preview");
 
+      setStudentData(studentData);
       setPreview(json);
       setShowPreview(true);
       setStep(4);
@@ -385,7 +389,12 @@ export default function CreatePage() {
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       {showPreview && preview ? (
-        <PreviewBlock preview={preview} images={images} />
+        <PreviewBlock
+          preview={preview}
+          images={images}
+          studentData={studentData}
+          generateTeknis={form.generate_teknis}
+        />
       ) : (
         <>
           <div className="flex items-center justify-between">
@@ -476,13 +485,51 @@ export default function CreatePage() {
   );
 }
 
-function PreviewBlock({ preview, images }: { preview: any; images: UploadedImage[] }) {
-  const [locked, setLocked] = useState(true);
+function PreviewBlock({
+  preview,
+  images,
+  studentData,
+  generateTeknis,
+}: {
+  preview: any;
+  images: UploadedImage[];
+  studentData: any;
+  generateTeknis: boolean;
+}) {
+  const router = useRouter();
+  const [generating, setGenerating] = useState(false);
+  const [error, setError] = useState("");
+
+  /* Dipanggil setelah pembayaran terverifikasi: generate naskah lengkap. */
+  const handleGenerate = async () => {
+    setError("");
+    setGenerating(true);
+    try {
+      const res = await fetch("/api/ai/generate-full", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          student_data: studentData,
+          images,
+          generate_teknis: generateTeknis,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        throw new Error(json.error || "Gagal generate laporan lengkap.");
+      }
+      router.push(`/dashboard/reports/${json.report.id}`);
+    } catch (err: any) {
+      setError(err?.message || "Gagal generate laporan lengkap.");
+      setGenerating(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-ink">Pratinjau Laporan</h1>
-        <Badge>Terkunci</Badge>
+        <Badge>Bab I Tersedia</Badge>
       </div>
       <Card>
         <CardHeader>
@@ -491,7 +538,7 @@ function PreviewBlock({ preview, images }: { preview: any; images: UploadedImage
         <CardContent className="space-y-4">
           <div className="space-y-3">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-muted">Kata Pengantar</span>
+              <span className="text-muted">Cover &amp; Kata Pengantar</span>
               <span className="text-xs font-semibold text-navy">Tersedia</span>
             </div>
             <div className="flex items-center justify-between text-sm">
@@ -507,7 +554,7 @@ function PreviewBlock({ preview, images }: { preview: any; images: UploadedImage
               <span className="text-xs font-semibold">Terkunci</span>
             </div>
           </div>
-          <div className="bg-navy/5 rounded-xl p-4 border border-navy/10 text-sm text-navy/80">
+          <div className="bg-navy/5 rounded-xl p-4 border border-navy/10 text-sm text-navy/80 whitespace-pre-wrap">
             {preview.bab_i_preview || "Pratinjau Bab I..."}
           </div>
         </CardContent>
@@ -515,15 +562,46 @@ function PreviewBlock({ preview, images }: { preview: any; images: UploadedImage
 
       <div className="rounded-xl border-2 border-dashed border-navy bg-navy/5 p-8 text-center">
         <AlertCircle className="mx-auto w-10 h-10 text-navy mb-3" />
-        <h3 className="text-lg font-bold text-navy mb-2">Laporan Anda belum terbuka</h3>
-        <p className="text-sm text-muted mb-6 max-w-md mx-auto">
-          Bab II–IV, illustrasi teknis, dan export Word .DOCX tersembunyi hingga Anda membayar.
-        </p>
-        <Button className="w-full md:w-auto bg-navy px-8 py-3 text-sm font-semibold text-white hover:bg-navy/90 transition" onClick={() => setLocked(false)}>
-          Bayar {formatRupiah(SITE_CONFIG.reportPrice)} untuk Generate Full
-          Laporan, Gambar &amp; Unduh .DOCX
-        </Button>
+        <h3 className="text-lg font-bold text-navy mb-2">
+          {generating
+            ? "Sedang menyusun laporan lengkap…"
+            : "Buka laporan lengkap Anda"}
+        </h3>
+        {generating ? (
+          <div className="max-w-md mx-auto space-y-3">
+            <p className="text-sm text-muted">
+              AI sedang menulis Bab I–IV (2.500–3.500 kata), menyusun daftar isi,
+              dan menyiapkan ilustrasi. Proses ini biasanya 30–90 detik — mohon
+              jangan tutup halaman ini.
+            </p>
+            <div className="flex items-center justify-center gap-2 text-sm font-medium text-navy">
+              <Loader2 className="w-4 h-4 animate-spin" /> Memproses…
+            </div>
+          </div>
+        ) : (
+          <>
+            <p className="text-sm text-muted mb-6 max-w-md mx-auto">
+              Setelah pembayaran terverifikasi, Bab II–IV, ilustrasi teknis, dan
+              export Word (.DOCX) langsung terbuka. Bayar sekali, unduh sepuasnya.
+            </p>
+            <div className="flex justify-center">
+              <PayButton
+                onPaid={handleGenerate}
+                label={`Bayar ${formatRupiah(SITE_CONFIG.reportPrice)} & Generate Laporan`}
+                className="w-full md:w-auto bg-navy px-8 py-3 text-sm font-semibold text-white hover:bg-navy/90 transition"
+              />
+            </div>
+            <p className="mt-4 text-xs text-muted">
+              Pembayaran diproses aman oleh Midtrans (QRIS, transfer bank,
+              e-wallet, kartu).
+            </p>
+          </>
+        )}
+        {error && (
+          <p className="mt-4 text-sm font-medium text-danger">{error}</p>
+        )}
       </div>
     </div>
   );
 }
+

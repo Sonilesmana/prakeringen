@@ -143,6 +143,9 @@ async function uploadImageToStorage(
 /* ------------------------------------------------------------------ */
 
 export async function POST(req: Request) {
+  // Dipakai untuk mengembalikan kredit bila generate gagal di tengah jalan.
+  let refundUserId: string | null = null;
+
   try {
     const supabase = createServerSupabaseClient();
     const service = createServiceSupabaseClient();
@@ -179,13 +182,27 @@ export async function POST(req: Request) {
     }
 
     /* ---------- Kurangi kredit secara atomic ---------- */
-    const { error: decErr } = await service
+    refundUserId = userId;
+
+    const { data: deducted, error: decErr } = await service
       .from("profiles")
       .update({ credits: (profile.credits ?? 0) - 1 })
       .eq("id", userId)
-      .gte("credits", 1);
+      .gte("credits", 1)
+      .select("credits");
 
     if (decErr) throw decErr;
+    if (!deducted || deducted.length === 0) {
+      refundUserId = null;
+      return NextResponse.json(
+        {
+          error: "Kredit tidak mencukupi. Silakan lakukan pembayaran terlebih dahulu.",
+          code: 402,
+        },
+        { status: 402 }
+      );
+    }
+    const creditsAfter = deducted[0].credits as number;
 
     /* ---------- Generate naskah lengkap via Gemini ---------- */
     const prompt = `
@@ -220,7 +237,7 @@ Pastikan total kata minimal 2.500. Gunakan bahasa Indonesia formal, terstruktur,
         temperature: 0.7,
         topP: 0.9,
         topK: 40,
-        maxOutputTokens: 4000,
+        maxOutputTokens: 8192,
       },
     });
 
@@ -356,10 +373,29 @@ Pastikan total kata minimal 2.500. Gunakan bahasa Indonesia formal, terstruktur,
       generated_content: inserted.generated_content,
       images: inserted.images,
       total_words: totalWords,
-      credits_remaining: (profile.credits ?? 0) - 1,
+      credits_remaining: creditsAfter,
     });
   } catch (err: any) {
     console.error("[ai/generate-full]", err);
+
+    // Generate gagal → kembalikan kredit agar siswa tidak dirugikan.
+    if (refundUserId) {
+      try {
+        const service = createServiceSupabaseClient();
+        const { data: current } = await service
+          .from("profiles")
+          .select("credits")
+          .eq("id", refundUserId)
+          .single();
+        await service
+          .from("profiles")
+          .update({ credits: (current?.credits ?? 0) + 1 })
+          .eq("id", refundUserId);
+      } catch (refundErr) {
+        console.error("[ai/generate-full] refund gagal:", refundErr);
+      }
+    }
+
     return NextResponse.json(
       { error: err.message || "Gagal generate laporan full" },
       { status: 500 }

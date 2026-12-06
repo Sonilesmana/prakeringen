@@ -130,6 +130,14 @@ async function fetchImageBuffer(url: string): Promise<Buffer> {
   if (!res.ok) {
     throw new Error(`Gagal muat gambar ${url}: ${res.status}`);
   }
+  const type = res.headers.get("content-type") || "";
+  // Word tidak dapat merender SVG; lewati agar file DOCX tidak rusak.
+  if (type.includes("svg") || url.toLowerCase().endsWith(".svg")) {
+    throw new Error(`Format SVG tidak didukung di DOCX: ${url}`);
+  }
+  if (!type.startsWith("image/")) {
+    throw new Error(`Bukan berkas gambar: ${url}`);
+  }
   const ab = await res.arrayBuffer();
   return Buffer.from(ab);
 }
@@ -523,7 +531,18 @@ async function buildBabIII(
         );
         children.push(para([], { spaceAfter: 50 }));
       } catch {
-        // abaikan gambar gagal
+        // Gambar gagal dimuat (mis. diagram SVG) — tetap tampilkan keterangannya.
+        children.push(
+          centerPara([
+            new TextRun({
+              text: `[${img.caption || "Ilustrasi teknis"}]`,
+              size: 20,
+              italics: true,
+              color: "64748B",
+            }),
+          ])
+        );
+        children.push(para([], { spaceAfter: 50 }));
       }
     }
   }
