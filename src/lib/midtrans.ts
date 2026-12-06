@@ -30,6 +30,22 @@ export function getClientKey(): string {
 }
 
 /**
+ * Kunci Midtrans sandbox selalu berawalan "SB-Mid-", production tidak.
+ * Dipakai untuk mendeteksi salah pasang kunci (sandbox vs production).
+ */
+export function detectKeyType(
+  key: string | undefined
+): "sandbox" | "production" | "missing" {
+  if (!key) return "missing";
+  return key.startsWith("SB-Mid-") ? "sandbox" : "production";
+}
+
+/** True bila kunci Midtrans yang dipasang sesuai dengan mode yang dipilih. */
+export function isKeyModeConsistent(): boolean {
+  return detectKeyType(process.env.MIDTRANS_SERVER_KEY) === (isSandbox ? "sandbox" : "production");
+}
+
+/**
  * Buat Snap token via Midtrans API (v2).
  */
 export async function createSnapTransaction(payload: {

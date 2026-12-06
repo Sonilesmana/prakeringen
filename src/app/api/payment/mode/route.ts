@@ -2,20 +2,13 @@
  * PrakerinGen — /api/payment/mode
  * Diagnostik aman: menunjukkan apakah aplikasi berjalan di mode SANDBOX
  * atau PRODUCTION, tanpa membocorkan kunci rahasia apa pun.
- *
- * Kunci Midtrans sandbox selalu berawalan "SB-Mid-", production tidak.
  */
 
 import { NextResponse } from "next/server";
-import { isSandbox } from "@/lib/midtrans";
+import { isSandbox, detectKeyType, isKeyModeConsistent } from "@/lib/midtrans";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-
-function detectKeyType(key: string | undefined): "sandbox" | "production" | "missing" {
-  if (!key) return "missing";
-  return key.startsWith("SB-Mid-") ? "sandbox" : "production";
-}
 
 export async function GET() {
   return NextResponse.json({
@@ -27,8 +20,6 @@ export async function GET() {
     webhook_url: `${
       process.env.NEXT_PUBLIC_APP_URL ?? "https://prakeringen.vercel.app"
     }/api/payment/webhook`,
-    consistent:
-      detectKeyType(process.env.MIDTRANS_SERVER_KEY) ===
-      (isSandbox ? "sandbox" : "production"),
+    consistent: isKeyModeConsistent(),
   });
 }

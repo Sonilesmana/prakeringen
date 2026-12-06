@@ -7,7 +7,7 @@
 import { NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createServiceSupabaseClient } from "@/lib/supabase/service";
-import { createSnapTransaction, getClientKey, isSandbox } from "@/lib/midtrans";
+import { createSnapTransaction, getClientKey, isSandbox, detectKeyType } from "@/lib/midtrans";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { generateOrderId } from "@/lib/utils";
 
@@ -29,6 +29,27 @@ export async function POST(req: Request) {
     // bukan dari body request, agar tidak bisa dimanipulasi oleh client.
     const amount = SITE_CONFIG.reportPrice;
     const credits_added = SITE_CONFIG.reportCredits;
+
+    // Cegah transaksi gagal karena salah pasang kunci (sandbox vs production).
+    const keyType = detectKeyType(process.env.MIDTRANS_SERVER_KEY);
+    if (keyType === "missing") {
+      return NextResponse.json(
+        { error: "MIDTRANS_SERVER_KEY belum diatur di environment variable." },
+        { status: 500 }
+      );
+    }
+    if ((keyType === "sandbox") !== isSandbox) {
+      return NextResponse.json(
+        {
+          error:
+            keyType === "sandbox"
+              ? "Mode pembayaran PRODUCTION tetapi kunci Midtrans yang dipasang adalah kunci SANDBOX. Samakan pengaturannya."
+              : "Mode pembayaran SANDBOX tetapi kunci Midtrans yang dipasang adalah kunci PRODUCTION. Ganti ke kunci sandbox (berawalan SB-Mid-) atau ubah NEXT_PUBLIC_PAYMENT_MODE menjadi PRODUCTION.",
+          code: "MIDTRANS_KEY_MODE_MISMATCH",
+        },
+        { status: 503 }
+      );
+    }
 
     const orderId = generateOrderId();
 
