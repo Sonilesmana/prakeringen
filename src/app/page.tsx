@@ -1,233 +1,457 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import {
+  AlertTriangle,
+  ArrowRight,
+  Check,
+  CheckCircle2,
+  CreditCard,
+  Download,
+  FileType2,
+  ListChecks,
+  Lock,
+  MessageCircle,
+  Sparkles,
+  Wand2,
+  X,
+} from "lucide-react";
+import { Navbar } from "@/components/landing/Navbar";
+import { HeroMockup } from "@/components/landing/HeroMockup";
+import { DocumentPreview } from "@/components/landing/DocumentPreview";
+import { FaqAccordion } from "@/components/landing/FaqAccordion";
+import { MobileStickyCta } from "@/components/landing/MobileStickyCta";
+
+// Ganti dengan nomor WhatsApp admin yang sebenarnya.
+const WHATSAPP_URL =
+  "https://wa.me/6281234567890?text=Halo%20Admin%20PrakerinGen%2C%20saya%20butuh%20bantuan.";
+
+const manualPainPoints = [
+  "Bingung merangkai kalimat baku untuk Bab I sampai Bab IV.",
+  "Margin, spasi 1.5, dan nomor halaman sering berantakan saat di-print.",
+  "Ukuran foto dokumentasi beda-beda dan susah dirapikan di Word.",
+  "Butuh waktu 3–7 hari penuh begadang.",
+];
+
+const smartBenefits = [
+  "Bahasa Indonesia formal baku (PUEBI) otomatis tersusun rapi.",
+  "Format Word (.docx) otomatis mengikuti standar laporan SMK (A4, 4-4-3-3).",
+  "Foto kegiatan otomatis terpotong seragam 4:3 + caption otomatis dari AI.",
+  "Dilengkapi ilustrasi/diagram alur kerja teknis di Bab III.",
+];
+
+const steps = [
+  {
+    icon: ListChecks,
+    title: "Isi Data & Poin Kegiatan",
+    tag: "Gratis",
+    desc: "Masukkan identitas sekolah, tempat DU/DI, dan catatan singkat pekerjaanmu selama PKL.",
+  },
+  {
+    icon: Wand2,
+    title: "Cek Preview & Buka Kunci",
+    tag: "QRIS / E-Wallet",
+    desc: "Lihat cuplikan Bab I dan struktur laporanmu secara gratis. Lakukan pembayaran instan via QRIS / E-Wallet untuk membuka seluruh isi laporan.",
+  },
+  {
+    icon: Download,
+    title: "Generate Penuh & Download .DOCX",
+    tag: "Siap Print",
+    desc: "AI menghasilkan Bab I–IV lengkap, gambar ilustrasi teknis, dan lampiran foto. Unduh file Word-nya dan kamu tetap bebas mengeditnya di HP/Laptop!",
+  },
+];
+
+const pricingBenefits = [
+  "Full Naskah Akademis (Cover, Pengesahan, Kata Pengantar, Daftar Isi, Bab I – Bab IV)",
+  "Otomatis Generate Ilustrasi / Diagram Teknis Bab III",
+  "Auto-Layout & Caption hingga 6 Foto Dokumentasi Kegiatan",
+  "Export ke File Microsoft Word (.DOCX) Editable",
+  "Format Standar SMK (Kertas A4, Font Times New Roman 12pt, Margin 4-4-3-3)",
+  "Tersimpan di Akun (Bisa diedit & download ulang kapan saja)",
+];
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-canvas text-ink">
-      <nav className="sticky top-0 z-50 border-b border-line bg-surface/95 backdrop-blur">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-navy flex items-center justify-center text-white font-bold text-lg">P</div>
-              <span className="font-bold text-xl tracking-tight text-navy">PrakerinGen</span>
-            </div>
-            <div className="hidden md:flex items-center gap-6 text-sm font-medium text-muted">
-              <Link href="#" className="hover:text-navy">Beranda</Link>
-              <Link href="#fitur" className="hover:text-navy">Fitur</Link>
-              <Link href="#harga" className="hover:text-navy">Harga</Link>
-              <Link href="#faq" className="hover:text-navy">FAQ</Link>
-              <Link
-                href="/login"
-                className="rounded-xl border border-line bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy/90"
-              />
-            </div>
-            <div className="md:hidden">
-              <button className="rounded-xl border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink">Masuk</button>
-            </div>
-          </div>
-        </div>
-      </nav>
+    <div className="flex min-h-screen flex-col bg-canvas pb-20 text-ink md:pb-0">
+      <Navbar />
 
       <main className="flex-1">
-        {/* Hero */}
-        <section className="relative px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24 overflow-hidden">
-          <div className="mx-auto max-w-4xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-navy/20 bg-navy/5 px-3 py-1 text-xs font-semibold text-navy uppercase tracking-wider">
-              Siap Digunakan di Kelas
-            </span>
-            <h1 className="mt-6 text-4xl sm:text-6xl font-bold tracking-tight text-ink text-balance">
-              Buat Laporan Prakerin SMK
-              <br />
-              <span className="text-navy">Otomatis, Lengkap, &amp; Siap Cetak</span>
-            </h1>
-            <p className="mt-6 text-lg text-muted max-w-2xl mx-auto">
-              Hasilkan naskah Bab I–IV berbahasa Indonesia baku, lengkap illustrasi
-              teknis dan foto dokumentasi, lalu ekspor ke Microsoft Word (.DOCX) siap
-              dikumpulkan ke sekolah.
-            </p>
-            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/login"
-                className="inline-flex items-center justify-center rounded-xl bg-navy px-8 py-4 text-sm font-semibold text-white shadow-lift hover:bg-navy/90 transition"
-              >
-                Mulai Buat Laporan →
-              </Link>
-              <Link
-                href="#fitur"
-                className="inline-flex items-center justify-center rounded-xl border border-line bg-surface px-8 py-4 text-sm font-semibold text-ink hover:bg-canvas transition"
-              >
-                Lihat Fitur
-              </Link>
-            </div>
+        {/* ===================== HERO ===================== */}
+        <section className="relative overflow-hidden">
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+            <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-navy/5 blur-3xl" />
+            <div className="absolute -left-24 top-40 h-72 w-72 rounded-full bg-brand-emerald/10 blur-3xl" />
           </div>
 
-          {/* Decorative preview card */}
-          <div className="mt-16 relative mx-auto max-w-4xl">
-            <div className="absolute inset-0 bg-gradient-to-b from-navy/5 to-transparent -z-10"></div>
-            <div className="rounded-2xl border border-line bg-surface shadow-lg overflow-hidden">
-              <div className="bg-canvas p-4 border-b border-line">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-danger/50"></div>
-                  <div className="w-3 h-3 rounded-full bg-warning/50"></div>
-                  <div className="w-3 h-3 rounded-full bg-success/50"></div>
-                  <span className="ml-2 text-xs font-medium text-muted">Laporan_Prakerin.docx</span>
-                </div>
-              </div>
-              <div className="p-6">
-                <div className="text-xs font-semibold text-muted uppercase tracking-wider mb-2">Kata Pengantar</div>
-                <p className="text-sm text-muted line-clamp-4">
-                  Puji syukur penulis panjangkan kepada Allah SWT... Laporan Praktik Kerja Industri ini disusun guna memenuhi tugas PKL kelas XII...
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+          <div className="mx-auto grid max-w-7xl gap-12 px-4 py-10 sm:px-6 sm:py-16 lg:grid-cols-2 lg:items-center lg:gap-10 lg:px-8 lg:py-24">
+            <div className="text-center lg:text-left">
+              <span className="inline-flex items-start gap-2 rounded-2xl border border-navy/15 bg-navy/5 px-3 py-1.5 text-left text-[11px] font-semibold leading-relaxed text-navy sm:text-xs">
+                <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                Standar Penulisan Laporan SMK Indonesia (A4 • Margin 4-4-3-3 •
+                Times New Roman 12pt)
+              </span>
 
-        {/* Fitur */}
-        <section id="fitur" className="py-20 border-y border-line bg-surface">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-4xl font-bold text-ink text-balance">Fitur Unggulan</h2>
-              <p className="mt-4 text-lg text-muted">Semua yang dibutuhkan siswa untuk menyelesaikan laporan PKL.</p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {[
-                {
-                  icon: "FileText",
-                  title: "Naskah AI Bab I–IV",
-                  desc: "Gemini AI menghasilkan naskah laporan formal, detail, dan berbahasa Indonesia baku (PUEBI) minimal 2.500–3.500 kata.",
-                },
-                {
-                  icon: "Image",
-                  title: "Ilustrasi & Diagram Teknis",
-                  desc: "Gambar ilustrasi otomatis sesuai jurusan (alur kerja, topologi, skema proses) gabung foto dokumentasi unggahanmu.",
-                },
-                {
-                  icon: "FileTypeDoc",
-                  title: "Export Word .DOCX",
-                  desc: "Unduh file .DOCX siap cetak dengan standar laporan SMK: A4, Times New Roman 12pt, spasi 1.5, rata kanan-kiri.",
-                },
-              ].map((fitur) => (
-                <Card key={fitur.title}>
-                  <CardContent className="pt-0">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy/10 text-navy mb-4">
-                      {fitur.icon === "FileText" && <FileText className="h-5 w-5" />}
-                      {fitur.icon === "Image" && <Image className="h-5 w-5" />}
-                      {fitur.icon === "FileTypeDoc" && <FileTypeDoc className="h-5 w-5" />}
-                    </div>
-                    <h3 className="text-lg font-bold text-ink">{fitur.title}</h3>
-                    <p className="mt-2 text-sm text-muted">{fitur.desc}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
+              <h1 className="mt-5 text-3xl font-extrabold leading-[1.15] tracking-tight text-ink sm:text-4xl lg:text-5xl">
+                Laporan Prakerin Lengkap Bab I–IV + Gambar{" "}
+                <span className="text-navy">Jadi dalam 5 Menit.</span>{" "}
+                <span className="text-emerald-600">
+                  Siap Print, Bebas Pusing Revisi!
+                </span>
+              </h1>
 
-        {/* Harga */}
-        <section id="harga" className="py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-4xl font-bold text-ink text-balance">Harga Transparan</h2>
-              <p className="mt-4 text-lg text-muted">Bayar sekali per laporan. Tidak ada biaya tersembunyi.</p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card className="relative p-8 border-2 border-navy bg-navy/5">
-                <div className="absolute top-0 right-0 px-3 py-1 rounded-bl-xl rounded-tr-xl bg-navy text-white text-xs font-bold uppercase tracking-tighter">POPULER</div>
-                <div className="mb-6 text-sm font-medium text-muted uppercase tracking-wider">Paket Laporan Lengkap</div>
-                <div className="mb-6">
-                  <span className="text-5xl font-bold text-ink">Rp 20.000</span>
-                  <span className="text-lg text-muted">/ laporan</span>
-                </div>
-                <ul className="space-y-3 mb-8 text-sm text-muted">
-                  <li className="flex items-center gap-2"><span className="text-success">✔</span> Naskah Bab I–IV lengkap</li>
-                  <li className="flex items-center gap-2"><span className="text-success">✔</span> Ilustrasi & diagram teknis</li>
-                  <li className="flex items-center gap-2"><span className="text-success">✔</span> Foto dokumentasi (2–6 foto)</li>
-                  <li className="flex items-center gap-2"><span className="text-success">✔</span> Export Word .DOCX siap cetak</li>
-                  <li className="flex items-center gap-2"><span className="text-success">✔</span> Edit & unduh ulang kapan saja</li>
-                </ul>
-                <Link href="/login" className="w-full inline-flex items-center justify-center rounded-xl bg-navy px-6 py-3 text-sm font-semibold text-white hover:bg-navy/90 transition">
-                  Beli Sekarang →
+              <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-muted sm:text-base lg:mx-0">
+                Cukup ketik poin kegiatan PKL harianmu dan unggah foto
+                dokumentasi. AI kami menyusun naskah akademis baku sesuai PUEBI,
+                membuat diagram teknis otomatis, dan merapikannya ke file
+                Microsoft Word (.DOCX) siap cetak.
+              </p>
+
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+                <Link
+                  href="/register"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-emerald px-6 py-4 text-sm font-bold text-white shadow-lift transition-colors hover:bg-brand-emerald/90"
+                >
+                  Coba Buat &amp; Lihat Preview Gratis
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
-              </Card>
-              <Card className="p-8">
-                <div className="mb-6 text-sm font-medium text-muted uppercase tracking-wider">Gratis (Preview)</div>
-                <div className="mb-6">
-                  <span className="text-5xl font-bold text-ink">Rp 0</span>
-                </div>
-                <ul className="space-y-3 mb-8 text-sm text-muted">
-                  <li className="flex items-center gap-2"><span className="text-muted">✔</span> Form input prakerin</li>
-                  <li className="flex items-center gap-2"><span className="text-muted">✔</span> Preview 2 paragraf awal</li>
-                  <li className="flex items-center gap-2 text-line-through"><span className="text-danger">✖</span> Generate full laporan</li>
-                  <li className="flex items-center gap-2 text-line-through"><span className="text-danger">✖</span> Export Word .DOCX</li>
-                </ul>
-                <Button variant="outline" className="w-full">Buat Laporan Baru</Button>
-              </Card>
+                <Link
+                  href="#contoh"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-6 py-4 text-sm font-semibold text-ink transition-colors hover:bg-canvas"
+                >
+                  Lihat Contoh Dokumen Jadi
+                </Link>
+              </div>
+
+              <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-muted lg:justify-start">
+                <Lock className="h-3.5 w-3.5" />
+                Tanpa langganan bulanan • Bayar Rp 20.000 hanya jika cocok dengan
+                preview-nya.
+              </p>
+            </div>
+
+            <div className="relative">
+              <HeroMockup />
             </div>
           </div>
         </section>
 
-        {/* FAQ */}
-        <section id="faq" className="py-20 border-y border-line bg-surface">
-          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl sm:text-4xl font-bold text-ink text-center mb-12">Pertanyaan Umum</h2>
-            <div className="space-y-4">
-              {[
-                ["Apakah saya harus membayar sebelum generate laporan full?",
-                 "Ya. PrakerinGen menerapkan paywall berbasis kredit. Anda dapat mencoba preview gratis, namun generate laporan lengkap, gambar, dan export .DOCX membutuhkan pembayaran Rp 20.000 (1 kredit)."],
-                ["Metode pembayaran apa saja yang tersedia?",
-                 "Kami menggunakan Midtrans Snap: QRIS, Virtual Account (BCA, BNI, Mandiri, BRI), kartu kredit, dan e-wallet. Tersedia mode demo untuk pengujian lokal."],
-                ["Bisakah saya mengedit laporan setelah generate?",
-                 "Ya. Setelah unlock, Anda dapat mengedit teks di editor web dan mengunduh file .DOCX kapan saja tanpa membayar lagi."],
-                ["Apakah data saya aman?",
-                 "Ya. Semua data disimpan di Supabase dengan enkripsi dan Row Level Security (RLS) sehingga hanya Anda yang bisa mengakses laporan Anda."],
-              ].map(([q, a]) => (
-                <Card key={q}>
-                  <CardContent>
-                    <h3 className="text-base font-semibold text-ink">{q}</h3>
-                    <p className="mt-2 text-sm text-muted">{a}</p>
-                  </CardContent>
-                </Card>
-              ))}
+        {/* ===================== PAIN POINTS ===================== */}
+        <section className="border-y border-line bg-surface py-16 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-3xl text-center">
+              <h2 className="text-2xl font-bold tracking-tight text-ink text-balance sm:text-3xl lg:text-4xl">
+                Kenapa Harus Begadang Ngetik Manual Kalau Bisa Selesai Sebelum
+                Kopi Dingin?
+              </h2>
+              <p className="mt-4 text-sm text-muted sm:text-base">
+                Bandingkan cara lama yang menyita waktu dengan cara cerdas yang
+                menghemat tenaga.
+              </p>
+            </div>
+
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
+              {/* Manual */}
+              <div className="rounded-2xl border border-line bg-canvas p-6 sm:p-8">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-danger/10 text-danger">
+                    <AlertTriangle className="h-5 w-5" />
+                  </span>
+                  <h3 className="text-lg font-bold text-ink">
+                    Ngetik Manual{" "}
+                    <span className="text-sm font-medium text-muted">
+                      (Cara Lama)
+                    </span>
+                  </h3>
+                </div>
+                <ul className="mt-5 space-y-3">
+                  {manualPainPoints.map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-danger/10">
+                        <X className="h-3.5 w-3.5 text-danger" />
+                      </span>
+                      <span className="text-sm leading-relaxed text-muted">
+                        {item}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* PrakerinGen */}
+              <div className="relative rounded-2xl border-2 border-brand-emerald bg-brand-emerald/[0.04] p-6 shadow-soft sm:p-8">
+                <span className="absolute right-4 top-4 rounded-full bg-brand-emerald px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
+                  Cara Cerdas
+                </span>
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-emerald/15 text-brand-emerald">
+                    <Sparkles className="h-5 w-5" />
+                  </span>
+                  <h3 className="text-lg font-bold text-ink">
+                    Pakai PrakerinGen{" "}
+                    <span className="text-sm font-medium text-muted">
+                      (Cara Cerdas)
+                    </span>
+                  </h3>
+                </div>
+                <ul className="mt-5 space-y-3">
+                  {smartBenefits.map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-emerald/15">
+                        <Check className="h-3.5 w-3.5 text-brand-emerald" />
+                      </span>
+                      <span className="text-sm font-medium leading-relaxed text-ink">
+                        {item}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================== CARA KERJA ===================== */}
+        <section id="cara-kerja" className="scroll-mt-20 py-16 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-3xl text-center">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand-emerald">
+                Cara Kerja
+              </span>
+              <h2 className="mt-3 text-2xl font-bold tracking-tight text-ink text-balance sm:text-3xl lg:text-4xl">
+                Cukup 3 Langkah Mudah Sampai File Word Siap Cetak
+              </h2>
+            </div>
+
+            <div className="mt-12 grid gap-5 md:grid-cols-3">
+              {steps.map((step, index) => {
+                const Icon = step.icon;
+                return (
+                  <div
+                    key={step.title}
+                    className="relative rounded-2xl border border-line bg-surface p-6 shadow-soft transition-shadow hover:shadow-lift"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy/5 text-navy">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <span className="text-3xl font-black text-navy/10">
+                        0{index + 1}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-base font-bold text-ink">
+                      {step.title}
+                    </h3>
+                    <span className="mt-2 inline-flex rounded-full bg-brand-emerald/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                      {step.tag}
+                    </span>
+                    <p className="mt-3 text-sm leading-relaxed text-muted">
+                      {step.desc}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ===================== CONTOH HASIL ===================== */}
+        <section
+          id="contoh"
+          className="scroll-mt-20 border-y border-line bg-surface py-16 sm:py-20"
+        >
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-3xl text-center">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand-emerald">
+                Contoh Hasil
+              </span>
+              <h2 className="mt-3 text-2xl font-bold tracking-tight text-ink text-balance sm:text-3xl lg:text-4xl">
+                Intip Isi Laporan yang Akan Kamu Dapatkan
+              </h2>
+              <p className="mt-4 text-sm text-muted sm:text-base">
+                Klik tab di bawah untuk melihat contoh halaman asli hasil
+                generate — dari cover resmi sampai lampiran foto.
+              </p>
+            </div>
+
+            <div className="mt-10">
+              <DocumentPreview />
+            </div>
+
+            <p className="mt-5 text-center text-xs text-muted">
+              *Contoh di atas adalah pratinjau. Isi asli menyesuaikan data PKL dan
+              jurusanmu.
+            </p>
+          </div>
+        </section>
+
+        {/* ===================== HARGA ===================== */}
+        <section id="harga" className="scroll-mt-20 py-16 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-3xl text-center">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand-emerald">
+                Harga
+              </span>
+              <h2 className="mt-3 text-2xl font-bold tracking-tight text-ink text-balance sm:text-3xl lg:text-4xl">
+                Harga Pelajar, Kualitas Maksimal
+              </h2>
+              <p className="mt-4 text-sm text-muted sm:text-base">
+                Sekali bayar untuk satu laporan utuh. Tidak ada biaya tersembunyi
+                atau langganan otomatis.
+              </p>
+            </div>
+
+            <div className="mx-auto mt-10 max-w-lg">
+              <div className="relative overflow-hidden rounded-3xl border-2 border-brand-emerald bg-surface p-6 shadow-lift sm:p-8">
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-brand-emerald/10"
+                />
+                <span className="inline-flex rounded-full bg-brand-emerald px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white">
+                  Paling Hemat
+                </span>
+                <h3 className="mt-4 text-lg font-bold text-ink">
+                  Paket Laporan Prakerin Lengkap
+                </h3>
+
+                <div className="mt-3 flex flex-wrap items-end gap-2">
+                  <span className="text-base font-medium text-muted line-through">
+                    Rp 50.000
+                  </span>
+                  <span className="text-4xl font-extrabold text-ink">
+                    Rp 20.000
+                  </span>
+                  <span className="pb-1 text-sm font-medium text-muted">
+                    / laporan
+                  </span>
+                </div>
+                <p className="mt-1 text-xs text-muted">
+                  Harga jasa ketik biasa Rp 50.000 — hemat 60%.
+                </p>
+
+                <ul className="mt-6 space-y-3">
+                  {pricingBenefits.map((benefit) => (
+                    <li key={benefit} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-emerald" />
+                      <span className="text-sm leading-relaxed text-ink">
+                        {benefit}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <Link
+                  href="/register"
+                  className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-emerald px-6 py-4 text-sm font-bold text-white shadow-soft transition-colors hover:bg-brand-emerald/90"
+                >
+                  Buat Laporan Sekarang — Rp 20.000
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+
+                <div className="mt-4 flex items-center justify-center gap-1.5 rounded-xl bg-canvas px-3 py-2 text-center text-[11px] font-medium text-muted">
+                  <CreditCard className="h-3.5 w-3.5 shrink-0 text-navy" />
+                  Mendukung QRIS • GoPay • DANA • ShopeePay • OVO • Transfer Bank
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================== FAQ ===================== */}
+        <section
+          id="faq"
+          className="scroll-mt-20 border-y border-line bg-surface py-16 sm:py-20"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-3xl text-center">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand-emerald">
+                FAQ
+              </span>
+              <h2 className="mt-3 text-2xl font-bold tracking-tight text-ink text-balance sm:text-3xl lg:text-4xl">
+                Pertanyaan yang Sering Ditanyakan Siswa
+              </h2>
+            </div>
+            <div className="mt-10">
+              <FaqAccordion />
+            </div>
+          </div>
+        </section>
+
+        {/* ===================== BOTTOM CTA ===================== */}
+        <section className="py-16 sm:py-20">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <div className="relative overflow-hidden rounded-3xl bg-navy px-6 py-12 text-center shadow-lift sm:px-12 sm:py-16">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-white/10"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -bottom-20 -right-10 h-56 w-56 rounded-full bg-brand-emerald/20"
+              />
+              <h2 className="relative text-2xl font-bold tracking-tight text-white text-balance sm:text-3xl lg:text-4xl">
+                Deadline Sidang atau Pengumpulan Laporan Sudah Dekat?
+              </h2>
+              <p className="relative mx-auto mt-3 max-w-2xl text-sm text-white/80 sm:text-base">
+                Jangan buang waktu pusing memikirkan format dan kata-kata.
+                Selesaikan draf laporanmu sekarang juga.
+              </p>
+              <Link
+                href="/register"
+                className="relative mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-7 py-4 text-sm font-bold text-navy shadow-soft transition-transform hover:-translate-y-0.5"
+              >
+                Mulai Buat Laporan Gratis
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
         </section>
       </main>
 
+      {/* ===================== FOOTER ===================== */}
       <footer className="border-t border-line bg-surface py-10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-navy flex items-center justify-center text-white font-bold">P</div>
-            <span className="font-bold text-lg text-navy">PrakerinGen</span>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy text-white">
+                <FileType2 className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="text-lg font-bold leading-none text-navy">
+                  PrakerinGen
+                </p>
+                <p className="mt-1 text-xs text-muted">
+                  Laporan Prakerin PKL SMK Otomatis
+                </p>
+              </div>
+            </div>
+
+            <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-muted">
+              <Link href="#" className="transition-colors hover:text-navy">
+                Syarat &amp; Ketentuan
+              </Link>
+              <Link href="#" className="transition-colors hover:text-navy">
+                Kebijakan Privasi
+              </Link>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-brand-emerald"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Kontak Bantuan WhatsApp
+              </a>
+            </nav>
           </div>
-          <p className="text-sm text-muted">© {new Date().getFullYear()} PrakerinGen. Laporan Prakerin PKL SMK Otomatis.</p>
+
+          <div className="mt-6 border-t border-line pt-6">
+            <p className="text-center text-xs text-muted md:text-left">
+              © {new Date().getFullYear()} PrakerinGen. Laporan Prakerin PKL SMK
+              Otomatis. Dibuat dengan ❤️ untuk siswa SMK Indonesia.
+            </p>
+          </div>
         </div>
       </footer>
+
+      <MobileStickyCta />
     </div>
-  );
-}
-
-function FileText({ className }: { className?: string }) {
-  return (
-    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-    </svg>
-  );
-}
-
-function Image({ className }: { className?: string }) {
-  return (
-    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-    </svg>
-  );
-}
-
-function FileTypeDoc({ className }: { className?: string }) {
-  return (
-    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-    </svg>
   );
 }
