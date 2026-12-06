@@ -8,6 +8,7 @@ import { NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createServiceSupabaseClient } from "@/lib/supabase/service";
 import { createSnapTransaction, getClientKey, isSandbox } from "@/lib/midtrans";
+import { SITE_CONFIG } from "@/lib/site-config";
 import { generateOrderId } from "@/lib/utils";
 
 export const runtime = "nodejs";
@@ -24,8 +25,10 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const body = await req.json();
-    const { amount = 20000, credits_added = 1, report_id } = body;
+    // PENTING: harga & jumlah kredit SELALU diambil dari konfigurasi server,
+    // bukan dari body request, agar tidak bisa dimanipulasi oleh client.
+    const amount = SITE_CONFIG.reportPrice;
+    const credits_added = SITE_CONFIG.reportCredits;
 
     const orderId = generateOrderId();
 

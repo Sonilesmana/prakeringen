@@ -1,5 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { formatRupiah } from "@/lib/utils";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export function MobileStickyCta() {
   return (
@@ -10,10 +12,10 @@ export function MobileStickyCta() {
       <div className="flex items-center justify-between gap-3 px-4 py-3">
         <div className="leading-tight">
           <p className="text-[11px] font-medium text-muted line-through">
-            Rp 50.000
+            {formatRupiah(SITE_CONFIG.compareAtPrice)}
           </p>
           <p className="text-base font-extrabold text-ink">
-            Rp 20.000{" "}
+            {formatRupiah(SITE_CONFIG.reportPrice)}{" "}
             <span className="text-xs font-medium text-muted">/ Laporan</span>
           </p>
         </div>

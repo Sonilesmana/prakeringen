@@ -1,6 +1,7 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createServiceSupabaseClient } from "@/lib/supabase/service";
 import { formatRupiah } from "@/lib/utils";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export const dynamic = "force-dynamic";
 import { Button } from "@/components/ui/button";
@@ -50,7 +51,7 @@ export default async function DashboardPage() {
           <CardContent>
             <p className="text-sm text-muted mb-4">
               Setiap generate laporan full membutuhkan 1 kredit. Harga:{" "}
-              <span className="font-semibold text-navy">{formatRupiah(20000)}</span>
+              <span className="font-semibold text-navy">{formatRupiah(SITE_CONFIG.reportPrice)}</span>
               per laporan (termasuk gambar & export .DOCX).
             </p>
             <Button className="w-full" onClick={() => { window.location.href = "/dashboard/create"; }}>

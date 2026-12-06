@@ -19,10 +19,12 @@ import { HeroMockup } from "@/components/landing/HeroMockup";
 import { DocumentPreview } from "@/components/landing/DocumentPreview";
 import { FaqAccordion } from "@/components/landing/FaqAccordion";
 import { MobileStickyCta } from "@/components/landing/MobileStickyCta";
-
-// Ganti dengan nomor WhatsApp admin yang sebenarnya.
-const WHATSAPP_URL =
-  "https://wa.me/6281234567890?text=Halo%20Admin%20PrakerinGen%2C%20saya%20butuh%20bantuan.";
+import { formatRupiah } from "@/lib/utils";
+import {
+  SITE_CONFIG,
+  getDiscountPercent,
+  getWhatsAppUrl,
+} from "@/lib/site-config";
 
 const manualPainPoints = [
   "Bingung merangkai kalimat baku untuk Bab I sampai Bab IV.",
@@ -122,7 +124,8 @@ export default function LandingPage() {
 
               <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-muted lg:justify-start">
                 <Lock className="h-3.5 w-3.5" />
-                Tanpa langganan bulanan • Bayar Rp 20.000 hanya jika cocok dengan
+                Tanpa langganan bulanan • Bayar{" "}
+                {formatRupiah(SITE_CONFIG.reportPrice)} hanya jika cocok dengan
                 preview-nya.
               </p>
             </div>
@@ -313,17 +316,18 @@ export default function LandingPage() {
 
                 <div className="mt-3 flex flex-wrap items-end gap-2">
                   <span className="text-base font-medium text-muted line-through">
-                    Rp 50.000
+                    {formatRupiah(SITE_CONFIG.compareAtPrice)}
                   </span>
                   <span className="text-4xl font-extrabold text-ink">
-                    Rp 20.000
+                    {formatRupiah(SITE_CONFIG.reportPrice)}
                   </span>
                   <span className="pb-1 text-sm font-medium text-muted">
                     / laporan
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-muted">
-                  Harga jasa ketik biasa Rp 50.000 — hemat 60%.
+                  Harga jasa ketik biasa {formatRupiah(SITE_CONFIG.compareAtPrice)}{" "}
+                  — hemat {getDiscountPercent()}%.
                 </p>
 
                 <ul className="mt-6 space-y-3">
@@ -341,7 +345,8 @@ export default function LandingPage() {
                   href="/register"
                   className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-emerald px-6 py-4 text-sm font-bold text-white shadow-soft transition-colors hover:bg-brand-emerald/90"
                 >
-                  Buat Laporan Sekarang — Rp 20.000
+                  Buat Laporan Sekarang —{" "}
+                  {formatRupiah(SITE_CONFIG.reportPrice)}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
 
@@ -431,7 +436,7 @@ export default function LandingPage() {
                 Kebijakan Privasi
               </Link>
               <a
-                href={WHATSAPP_URL}
+                href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 transition-colors hover:text-brand-emerald"

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { formatRupiah } from "@/lib/utils";
+import { SITE_CONFIG } from "@/lib/site-config";
 import { Download, FileText, Lock, Edit, Copy } from "lucide-react";
 
 export default async function ReportDetailPage({
@@ -164,8 +165,9 @@ function PaywallBlock({ title }: { title: string }) {
       <Lock className="mx-auto w-16 h-16 text-navy mb-4" />
       <h2 className="text-2xl font-bold text-navy mb-2">Laporan Terkunci</h2>
       <p className="text-muted mb-6 max-w-sm mx-auto">
-        {title} belum dapat diakses penuh. Lakukan pembayaran Rp 20.000 untuk
-        membuka laporan lengkap, gambar, dan export .DOCX.
+        {title} belum dapat diakses penuh. Lakukan pembayaran{" "}
+        {formatRupiah(SITE_CONFIG.reportPrice)} untuk membuka laporan lengkap,
+        gambar, dan export .DOCX.
       </p>
     </Card>
   );

@@ -23,6 +23,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import Link from "next/link";
+import { formatRupiah } from "@/lib/utils";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 const supabase = createClient();
 
@@ -518,7 +520,8 @@ function PreviewBlock({ preview, images }: { preview: any; images: UploadedImage
           Bab II–IV, illustrasi teknis, dan export Word .DOCX tersembunyi hingga Anda membayar.
         </p>
         <Button className="w-full md:w-auto bg-navy px-8 py-3 text-sm font-semibold text-white hover:bg-navy/90 transition" onClick={() => setLocked(false)}>
-          Bayar Rp 20.000 untuk Generate Full Laporan, Gambar &amp; Unduh .DOCX
+          Bayar {formatRupiah(SITE_CONFIG.reportPrice)} untuk Generate Full
+          Laporan, Gambar &amp; Unduh .DOCX
         </Button>
       </div>
     </div>
